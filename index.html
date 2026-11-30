@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sai Krishna Pathigani — React Native & Mobile Developer</title>
+<meta name="description" content="React Native & cross-platform mobile developer with 2.5+ years of experience. Available for freelance and contract projects.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#060913;
+    --bg2:#0a0f1e;
+    --panel:rgba(255,255,255,.028);
+    --panel-solid:#0e1526;
+    --stroke:rgba(255,255,255,.08);
+    --stroke2:rgba(255,255,255,.14);
+    --text:#eaf0ff;
+    --muted:#93a0bd;
+    --muted2:#6b7896;
+    --violet:#7c6cff;
+    --cyan:#35d6f0;
+    --green:#3fe0a0;
+    --amber:#ffb454;
+    --grad:linear-gradient(100deg,#7c6cff 0%,#3f8cff 50%,#35d6f0 100%);
+    --grad-soft:linear-gradient(100deg,rgba(124,108,255,.18),rgba(53,214,240,.14));
+    --radius:18px;
+    --shadow:0 24px 60px -24px rgba(0,0,0,.8);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:"Inter",system-ui,-apple-system,sans-serif;
+    line-height:1.65;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:"Sora",sans-serif}
+  ::selection{background:rgba(124,108,255,.4);color:#fff}
+
+  /* ambient background */
+  .bg{position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(600px 400px at 82% -6%,rgba(124,108,255,.22),transparent 60%),
+      radial-gradient(560px 420px at 8% 18%,rgba(53,214,240,.14),transparent 60%),
+      radial-gradient(520px 520px at 90% 90%,rgba(63,88,255,.16),transparent 60%);
+  }
+  .grid-lines{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;
+    background-image:
+      linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+    background-size:56px 56px;
+    -webkit-mask-image:radial-gradient(circle at 50% 30%,#000,transparent 78%);
+            mask-image:radial-gradient(circle at 50% 30%,#000,transparent 78%);
+  }
+
+  .wrap{max-width:1160px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
+
+  /* ---------- nav ---------- */
+  nav{position:sticky;top:0;z-index:60;backdrop-filter:blur(14px);
+    background:rgba(6,9,19,.7);border-bottom:1px solid var(--stroke)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:70px}
+  .logo{font-family:"Sora";font-weight:800;font-size:1.15rem;letter-spacing:.3px;display:flex;align-items:center;gap:10px}
+  .logo .mark{width:30px;height:30px;border-radius:9px;background:var(--grad);display:grid;place-items:center;
+    box-shadow:0 6px 18px -6px rgba(124,108,255,.8);font-size:.8rem;color:#fff;font-weight:800}
+  .logo b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .nav-links{display:flex;gap:26px;list-style:none;align-items:center}
+  .nav-links a{color:var(--muted);text-decoration:none;font-size:.9rem;font-weight:500;transition:color .2s}
+  .nav-links a:hover{color:var(--text)}
+  .nav-cta{background:var(--grad);color:#fff !important;font-weight:600 !important;
+    padding:9px 18px;border-radius:999px;box-shadow:0 8px 22px -8px rgba(124,108,255,.7)}
+  .burger{display:none;background:none;border:none;color:var(--text);font-size:1.5rem;cursor:pointer}
+
+  /* ---------- hero ---------- */
+  .hero{padding:78px 0 64px}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+  .tag{display:inline-flex;align-items:center;gap:9px;background:rgba(63,224,160,.08);
+    border:1px solid rgba(63,224,160,.32);color:#7ff0c4;font-size:.78rem;font-weight:600;
+    padding:7px 15px;border-radius:999px;margin-bottom:24px}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--green);position:relative}
+  .dot::after{content:"";position:absolute;inset:-4px;border-radius:50%;background:var(--green);
+    opacity:.4;animation:pulse 1.8s ease-out infinite}
+  @keyframes pulse{0%{transform:scale(.6);opacity:.5}100%{transform:scale(2.2);opacity:0}}
+  h1{font-size:clamp(2.5rem,5.6vw,4rem);line-height:1.05;font-weight:800;letter-spacing:-1.5px}
+  h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .typing{font-size:clamp(1.05rem,2.6vw,1.4rem);color:var(--cyan);font-weight:600;
+    min-height:1.9em;margin-top:14px;font-family:"Sora";letter-spacing:-.3px}
+  .typing::after{content:"";display:inline-block;width:2px;height:1.05em;background:var(--cyan);
+    margin-left:3px;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .lead{color:var(--muted);max-width:560px;margin-top:18px;font-size:1.03rem}
+  .lead b{color:var(--text);font-weight:600}
+  .hero-ctas{display:flex;gap:14px;margin-top:32px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:9px;text-decoration:none;padding:13px 24px;
+    border-radius:12px;font-weight:600;font-size:.94rem;transition:transform .18s,box-shadow .18s,background .18s}
+  .btn svg{width:17px;height:17px}
+  .btn.primary{background:var(--grad);color:#fff;box-shadow:0 12px 30px -10px rgba(124,108,255,.75)}
+  .btn.primary:hover{transform:translateY(-3px);box-shadow:0 18px 40px -12px rgba(124,108,255,.9)}
+  .btn.ghost{border:1px solid var(--stroke2);color:var(--text);background:rgba(255,255,255,.02)}
+  .btn.ghost:hover{transform:translateY(-3px);border-color:var(--cyan);background:rgba(53,214,240,.06)}
+
+  /* ---------- phone mockup ---------- */
+  .phone-stage{display:flex;justify-content:center;align-items:center;position:relative}
+  .phone{position:relative;width:262px;height:540px;border-radius:42px;
+    background:linear-gradient(160deg,#1a2340,#0d1424);
+    border:11px solid #0a0f1e;box-shadow:var(--shadow),0 0 0 1px rgba(255,255,255,.06);
+    overflow:hidden;transform:rotate(2deg)}
+  .phone::before{content:"";position:absolute;top:14px;left:50%;transform:translateX(-50%);
+    width:96px;height:22px;background:#0a0f1e;border-radius:14px;z-index:5}
+  .screen{position:absolute;inset:0;display:flex;flex-direction:column;background:#0b1120}
+  .sbar{display:flex;justify-content:space-between;align-items:center;padding:16px 18px 8px;font-size:.66rem;color:var(--muted2)}
+  .sbar .r{display:flex;gap:5px;align-items:center}
+  .app-head{padding:6px 18px 10px;display:flex;align-items:center;gap:10px}
+  .app-head .av{width:34px;height:34px;border-radius:11px;background:var(--grad);display:grid;place-items:center;font-weight:800;font-size:.85rem}
+  .app-head .t{font-family:"Sora";font-weight:700;font-size:.9rem;line-height:1.1}
+  .app-head .s{font-size:.66rem;color:var(--muted2)}
+  .map{position:relative;margin:0 14px;height:232px;border-radius:18px;overflow:hidden;
+    background:radial-gradient(circle at 50% 40%,#12233f,#0a1220);border:1px solid var(--stroke)}
+  .map .roads{position:absolute;inset:0;opacity:.5;
+    background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+    background-size:34px 34px}
+  .route{position:absolute;inset:0}
+  .route path{fill:none;stroke:url(#rg);stroke-width:3;stroke-linecap:round;
+    stroke-dasharray:5 8;animation:dash 2.4s linear infinite}
+  @keyframes dash{to{stroke-dashoffset:-52}}
+  .gps{position:absolute;width:16px;height:16px;border-radius:50%;background:var(--cyan);
+    border:3px solid #0b1120;box-shadow:0 0 0 4px rgba(53,214,240,.3);left:50%;top:50%;
+    animation:drive 7s ease-in-out infinite}
+  .gps::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--cyan);
+    animation:ring 1.8s ease-out infinite}
+  @keyframes ring{0%{transform:scale(.6);opacity:.8}100%{transform:scale(2.4);opacity:0}}
+  @keyframes drive{0%,100%{left:22%;top:64%}25%{left:44%;top:40%}50%{left:62%;top:52%}75%{left:74%;top:26%}}
+  .marker{position:absolute;left:70%;top:20%;font-size:18px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.5))}
+  .map .lbl{position:absolute;left:10px;top:10px;background:rgba(10,15,30,.75);border:1px solid var(--stroke);
+    border-radius:8px;padding:5px 9px;font-size:.62rem;color:#8fd8ff;backdrop-filter:blur(4px)}
+  .map .lbl b{color:#fff}
+  .taskcard{margin:12px 14px;background:linear-gradient(135deg,rgba(124,108,255,.16),rgba(53,214,240,.1));
+    border:1px solid rgba(124,108,255,.32);border-radius:16px;padding:13px 14px}
+  .taskcard .row{display:flex;align-items:center;gap:11px}
+  .taskcard .ic{width:38px;height:38px;border-radius:11px;background:var(--grad);display:grid;place-items:center;flex-shrink:0}
+  .taskcard .ic svg{width:19px;height:19px;color:#fff}
+  .taskcard .a{font-family:"Sora";font-weight:700;font-size:.78rem}
+  .taskcard .b{font-size:.66rem;color:var(--muted);margin-top:1px}
+  .taskcard .go{margin:11px 0 0;display:flex;align-items:center;justify-content:space-between;
+    font-size:.66rem;color:var(--green);border-top:1px solid var(--stroke);padding-top:10px}
+  .taskcard .go span{display:flex;align-items:center;gap:5px}
+
+  .float-card{position:absolute;background:rgba(14,21,38,.85);backdrop-filter:blur(8px);
+    border:1px solid var(--stroke2);border-radius:14px;padding:11px 14px;box-shadow:var(--shadow);
+    display:flex;align-items:center;gap:10px;animation:bob 5s ease-in-out infinite}
+  .float-card .fi{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex-shrink:0}
+  .float-card .fi svg{width:17px;height:17px;color:#fff}
+  .float-card .ft{font-family:"Sora";font-weight:700;font-size:.72rem;line-height:1.25}
+  .float-card .fs{font-size:.62rem;color:var(--muted)}
+  .f1{top:56px;left:-34px;animation-delay:.3s}
+  .f2{bottom:70px;right:-30px;animation-delay:1.4s}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+
+  /* ---------- stats ---------- */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:60px}
+  .stat{background:var(--panel);border:1px solid var(--stroke);border-radius:var(--radius);
+    padding:24px;position:relative;overflow:hidden;transition:transform .25s,border-color .25s}
+  .stat:hover{transform:translateY(-5px);border-color:var(--stroke2)}
+  .stat::before{content:"";position:absolute;inset:0;background:var(--grad-soft);opacity:0;transition:.3s}
+  .stat:hover::before{opacity:1}
+  .stat .ic{width:38px;height:38px;border-radius:11px;background:var(--grad-soft);border:1px solid var(--stroke);
+    display:grid;place-items:center;margin-bottom:16px;position:relative}
+  .stat .ic svg{width:19px;height:19px;color:var(--cyan)}
+  .stat .num{font-family:"Sora";font-size:2rem;font-weight:800;background:var(--grad);
+    -webkit-background-clip:text;background-clip:text;color:transparent;position:relative;line-height:1}
+  .stat .lbl{color:var(--muted);font-size:.8rem;margin-top:8px;position:relative}
+
+  /* ---------- marquee ---------- */
+  .marquee{overflow:hidden;border-top:1px solid var(--stroke);border-bottom:1px solid var(--stroke);
+    padding:20px 0;background:var(--panel);position:relative;z-index:1;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+            mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+  .mtrack{display:flex;gap:14px;width:max-content;animation:mq 34s linear infinite}
+  @keyframes mq{to{transform:translateX(-50%)}}
+  .mchip{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;font-size:.85rem;color:var(--muted);
+    padding:8px 16px;border:1px solid var(--stroke);border-radius:999px;background:rgba(255,255,255,.015)}
+  .mchip svg{width:15px;height:15px;color:var(--cyan)}
+
+  /* ---------- sections ---------- */
+  section{padding:84px 0}
+  .sec-head{margin-bottom:44px;max-width:640px}
+  .kicker{display:inline-flex;align-items:center;gap:9px;color:var(--cyan);font-size:.78rem;
+    font-weight:700;text-transform:uppercase;letter-spacing:2.4px}
+  .kicker::before{content:"";width:26px;height:2px;background:var(--grad);border-radius:2px}
+  h2{font-size:clamp(1.7rem,4vw,2.4rem);font-weight:800;margin-top:12px;letter-spacing:-.5px}
+  .sec-head p{color:var(--muted);margin-top:14px}
+
+  /* services */
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .card{background:var(--panel);border:1px solid var(--stroke);border-radius:var(--radius);
+    padding:30px 28px;transition:transform .28s,border-color .28s,background .28s;position:relative;overflow:hidden}
+  .card:hover{transform:translateY(-6px);border-color:rgba(124,108,255,.5);background:rgba(124,108,255,.05)}
+  .card::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--grad);
+    transform:scaleX(0);transform-origin:left;transition:transform .35s}
+  .card:hover::after{transform:scaleX(1)}
+  .card .icon{width:52px;height:52px;border-radius:14px;background:var(--grad-soft);
+    border:1px solid var(--stroke);display:grid;place-items:center;margin-bottom:20px}
+  .card .icon svg{width:24px;height:24px;color:var(--cyan)}
+  .card h3{font-size:1.05rem;margin-bottom:9px;letter-spacing:-.2px}
+  .card p{color:var(--muted);font-size:.9rem}
+
+  /* skills */
+  .skills-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .skill-box{background:var(--panel);border:1px solid var(--stroke);border-radius:var(--radius);
+    padding:26px 28px;transition:border-color .28s}
+  .skill-box:hover{border-color:var(--stroke2)}
+  .skill-box h3{font-size:.95rem;margin-bottom:16px;display:flex;align-items:center;gap:11px;letter-spacing:-.2px}
+  .skill-box h3 .ic{width:30px;height:30px;border-radius:9px;background:var(--grad-soft);
+    border:1px solid var(--stroke);display:grid;place-items:center}
+  .skill-box h3 .ic svg{width:15px;height:15px;color:var(--cyan)}
+  .chips{display:flex;flex-wrap:wrap;gap:9px}
+  .chip{background:rgba(255,255,255,.03);border:1px solid var(--stroke);font-size:.8rem;
+    color:#c3cee6;padding:6px 14px;border-radius:999px;transition:.2s}
+  .chip:hover{border-color:var(--cyan);color:#fff}
+  .chip.hot{background:rgba(53,214,240,.1);border-color:rgba(53,214,240,.4);color:#8fe3f7}
+
+  /* projects */
+  .proj{background:var(--panel);border:1px solid var(--stroke);border-radius:var(--radius);
+    padding:30px;margin-bottom:20px;display:grid;grid-template-columns:64px 1fr auto;gap:22px;
+    align-items:center;transition:transform .28s,border-color .28s,background .28s}
+  .proj:hover{transform:translateX(6px);border-color:rgba(53,214,240,.4);background:rgba(53,214,240,.03)}
+  .proj .tile{width:64px;height:64px;border-radius:16px;background:var(--grad-soft);border:1px solid var(--stroke);
+    display:grid;place-items:center;font-family:"Sora";font-weight:800;font-size:1.15rem}
+  .proj .tile svg{width:28px;height:28px;color:var(--cyan)}
+  .proj h3{font-size:1.15rem;letter-spacing:-.3px}
+  .proj .role{color:var(--cyan);font-size:.8rem;font-weight:600;margin-top:2px}
+  .proj p{color:var(--muted);margin-top:9px;font-size:.9rem;max-width:560px}
+  .proj .chips{margin-top:14px}
+  .badge{background:rgba(63,224,160,.1);border:1px solid rgba(63,224,160,.35);color:#7ff0c4;
+    font-size:.7rem;font-weight:700;padding:5px 13px;border-radius:999px;white-space:nowrap}
+
+  /* experience */
+  .timeline{position:relative;padding-left:34px;max-width:760px}
+  .timeline::before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:2px;
+    background:linear-gradient(180deg,var(--violet),var(--cyan));opacity:.55}
+  .t-item{position:relative;margin-bottom:40px}
+  .t-item::before{content:"";position:absolute;left:-31px;top:4px;width:14px;height:14px;border-radius:50%;
+    background:var(--grad);box-shadow:0 0 14px rgba(124,108,255,.8);border:3px solid var(--bg)}
+  .t-item h3{font-size:1.1rem;letter-spacing:-.2px}
+  .t-item .when{color:var(--cyan);font-size:.82rem;font-weight:600;margin:4px 0 12px}
+  .t-item ul{list-style:none;color:var(--muted);font-size:.9rem}
+  .t-item li{padding:4px 0 4px 22px;position:relative}
+  .t-item li::before{content:"";position:absolute;left:2px;top:13px;width:7px;height:7px;border-radius:50%;
+    background:var(--cyan);opacity:.7}
+
+  /* contact */
+  .contact-card{position:relative;overflow:hidden;border-radius:24px;padding:64px 40px;text-align:center;
+    background:linear-gradient(135deg,rgba(124,108,255,.2),rgba(53,214,240,.12));
+    border:1px solid rgba(124,108,255,.4)}
+  .contact-card::before{content:"";position:absolute;top:-40%;left:20%;width:520px;height:520px;
+    background:radial-gradient(circle,rgba(124,108,255,.4),transparent 70%);filter:blur(20px)}
+  .contact-card .inner{position:relative}
+  .contact-card h2{margin-bottom:12px}
+  .contact-card p{color:var(--muted);max-width:520px;margin:0 auto 30px}
+  .contact-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+
+  footer{border-top:1px solid var(--stroke);padding:32px 0;text-align:center;color:var(--muted2);font-size:.82rem}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* responsive */
+  @media(max-width:900px){
+    .hero-grid{grid-template-columns:1fr;gap:34px}
+    .phone-stage{order:2;margin-top:20px}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .grid3{grid-template-columns:1fr 1fr}
+    .skills-grid{grid-template-columns:1fr}
+  }
+  @media(max-width:600px){
+    .nav-links{display:none;position:absolute;top:70px;left:0;right:0;flex-direction:column;
+      background:var(--bg2);padding:22px;gap:18px;border-bottom:1px solid var(--stroke2)}
+    .nav-links.open{display:flex}
+    .burger{display:block}
+    .grid3{grid-template-columns:1fr}
+    .proj{grid-template-columns:1fr;gap:14px}
+    .proj .tile{width:54px;height:54px}
+    .phone{width:230px;height:478px}
+    .f1{left:-12px}.f2{right:-12px}
+    section{padding:60px 0}
+  }
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="grid-lines"></div>
+
+<!-- svg defs for gradient route -->
+<svg width="0" height="0" style="position:absolute"><defs>
+  <linearGradient id="rg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#7c6cff"/><stop offset="1" stop-color="#35d6f0"/>
+  </linearGradient>
+</defs></svg>
+
+<nav>
+  <div class="wrap nav-inner">
+    <div class="logo"><span class="mark">SK</span>Sai<b>Krishna</b>.dev</div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact" class="nav-cta">Hire Me</a></li>
+    </ul>
+    <button class="burger" id="burger" aria-label="menu">☰</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero wrap">
+  <div class="hero-grid">
+    <div>
+      <div class="tag"><span class="dot"></span> Available for freelance &amp; contract projects</div>
+      <h1>Hi, I'm <span class="grad">Sai Krishna Pathigani</span></h1>
+      <div class="typing" id="typing"></div>
+      <p class="lead">
+        React Native &amp; cross-platform mobile developer with <b>2.5+ years</b> of experience
+        shipping production apps — <b>7 live applications</b> for EMRI covering emergency response,
+        workforce management, GPS tracking and field operations. I build fast, reliable apps and
+        deliver end-to-end: from MVP to app store publishing and production support.
+      </p>
+      <div class="hero-ctas">
+        <a class="btn primary" href="mailto:saikrishnap589@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v12H5.2L4 17.2V4z"/><path d="M4 8l8 5 8-5"/></svg>
+          Let's Talk
+        </a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/saikrishna-153418305" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.94 8.5V19H3.44V8.5h3.5zM5.19 3.5a2 2 0 110 4 2 2 0 010-4zM8.9 19V8.5h3.4v1.45h.05c.48-.85 1.65-1.75 3.4-1.75 3.65 0 4.3 2.35 4.3 5.4V19h-3.5v-4.9c0-1.15-.02-2.65-1.65-2.65-1.65 0-1.9 1.3-1.9 2.62V19H8.9z"/></svg>
+          LinkedIn
+        </a>
+        <a class="btn ghost" href="tel:+919515971280">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5c0 8.5 6.5 15 15 15l1.5-3.5-4-1.5-1.5 1.5c-2.5-1.2-4.3-3-5.5-5.5L11 10 9.5 6 6 7.5 4 5z"/></svg>
+          +91 95159 71280
+        </a>
+      </div>
+    </div>
+
+    <div class="phone-stage">
+      <div class="float-card f1">
+        <div class="fi" style="background:linear-gradient(135deg,#3fe0a0,#1f9d6b)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg></div>
+        <div><div class="ft">Case Assigned</div><div class="fs">EMT • 2.4 km away</div></div>
+      </div>
+      <div class="phone">
+        <div class="screen">
+          <div class="sbar"><span>9:41</span><span class="r">5G&nbsp;&nbsp;▮▮▮&nbsp;&nbsp;🔋</span></div>
+          <div class="app-head">
+            <div class="av">C</div>
+            <div><div class="t">Care App</div><div class="s">Live operations · GPS active</div></div>
+          </div>
+          <div class="map">
+            <div class="roads"></div>
+            <svg class="route" viewBox="0 0 200 200" preserveAspectRatio="none">
+              <path d="M40 150 C 80 120, 90 90, 120 100 S 160 50, 175 45"/>
+            </svg>
+            <div class="marker">🚑</div>
+            <div class="gps"></div>
+            <div class="lbl">Ambulance <b>#A-1042</b></div>
+          </div>
+          <div class="taskcard">
+            <div class="row">
+              <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v6m0 0l4-2m-4 2L8 8"/><circle cx="12" cy="14" r="4"/><path d="M12 18v3"/></svg></div>
+              <div style="flex:1"><div class="a">Hospital Shift · St. John's</div><div class="b">Arrive by 10:15 · Route optimized</div></div>
+            </div>
+            <div class="go"><span>● On route</span><span>ETA 6 min</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="float-card f2">
+        <div class="fi" style="background:linear-gradient(135deg,#7c6cff,#3f8cff)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-1.5z"/></svg></div>
+        <div><div class="ft">7 Apps</div><div class="fs">In production</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat reveal">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+      <div class="num" data-count="2.5" data-suffix="+" data-decimal="true">0</div>
+      <div class="lbl">Years Experience</div>
+    </div>
+    <div class="stat reveal">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 17h6"/></svg></div>
+      <div class="num" data-count="7">0</div>
+      <div class="lbl">Apps Delivered</div>
+    </div>
+    <div class="stat reveal">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 5a3 3 0 010 6M17 14c2.5.4 4 2.4 4 6"/></svg></div>
+      <div class="num" data-count="100" data-suffix="K+">0</div>
+      <div class="lbl">End Users Served</div>
+    </div>
+    <div class="stat reveal">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+      <div class="num" data-count="10" data-suffix="+">0</div>
+      <div class="lbl">Firebase &amp; GPS Integrations</div>
+    </div>
+  </div>
+</header>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="mtrack" id="mtrack">
+    <span class="mchip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6L4 12l4 6M16 6l4 6-4 6"/></svg>React Native</span>
+    <span class="mchip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/></svg>TypeScript</span>
+    <span class="mchip">Redux &amp; Context</span>
+    <span class="mchip">Firebase Auth · FCM</span>
+    <span class="mchip">Real-time GPS</span>
+    <span class="mchip">Biometric / Facial Auth</span>
+    <span class="mchip">Offline-First Data</span>
+    <span class="mchip">REST APIs</span>
+    <span class="mchip">Google Play Store</span>
+    <span class="mchip">Agile · CI/CD</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">What I do</div>
+      <h2>Freelance Services</h2>
+      <p>Everything a mobile project needs — from the first screen to a stable app in the stores.</p>
+    </div>
+    <div class="grid3">
+      <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></div>
+        <h3>Cross-Platform App Development</h3><p>Full React Native apps for Android &amp; iOS — built from scratch or extended on existing codebases, in JavaScript &amp; TypeScript.</p></div>
+      <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7l8-4 8 4-8 4-8-4zM4 12l8 4 8-4M4 17l8 4 8-4"/></svg></div>
+        <h3>Feature Development &amp; Integration</h3><p>REST APIs, Firebase (Auth, FCM, Realtime DB), real-time GPS tracking, biometric/facial auth and offline data handling.</p></div>
+      <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a4 4 0 10-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 005.4-5.4l-2.5 2.5-2-2z"/></svg></div>
+        <h3>Maintenance &amp; Production Support</h3><p>Debugging, crash analysis and performance optimization — fast, reliable turnaround for apps already live.</p></div>
+      <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2M15 5c-4 1-7 4-8 8M15 5c1-3 4-3 4-3s0 3-2 5M15 5l-2 2"/></svg></div>
+        <h3>App Store Publishing</h3><p>Google Play Store release workflows, versioning and CI/CD-ready pipelines with clean Git/GitHub handoffs.</p></div>
+      <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg></div>
+        <h3>Performance Optimization</h3><p>Rendering, memory and API optimizations that keep apps fast on low-end devices and poor connectivity.</p></div>
+      <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M17 8h4M19 6v4"/></svg></div>
+        <h3>Remote-Client Ready</h3><p>Work independently or with your team in Agile/Scrum — clear communication, Jira tracking and documentation included.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">Toolkit</div>
+      <h2>Skills &amp; Technologies</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-box reveal">
+        <h3><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6L4 12l4 6M16 6l4 6-4 6"/></svg></span> React Native &amp; State</h3>
+        <div class="chips"><span class="chip hot">React Native</span><span class="chip hot">TypeScript</span><span class="chip">JavaScript</span><span class="chip">React</span><span class="chip">Redux</span><span class="chip">Context API</span><span class="chip">React Hooks</span><span class="chip">React Navigation</span></div>
+      </div>
+      <div class="skill-box reveal">
+        <h3><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2s6 6.5 6 11a6 6 0 01-12 0c0-4.5 6-11 6-11z"/></svg></span> Firebase &amp; APIs</h3>
+        <div class="chips"><span class="chip hot">Firebase Authentication</span><span class="chip hot">FCM Push Notifications</span><span class="chip">Realtime Database</span><span class="chip">REST APIs</span><span class="chip">JSON</span></div>
+      </div>
+      <div class="skill-box reveal">
+        <h3><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-5.5 7-11a7 7 0 10-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span> Key App Features I Build</h3>
+        <div class="chips"><span class="chip hot">Real-time GPS Tracking</span><span class="chip hot">Biometric / Facial Auth</span><span class="chip">Offline Data Handling</span><span class="chip">Background Services</span><span class="chip">Attendance &amp; Task Workflows</span></div>
+      </div>
+      <div class="skill-box reveal">
+        <h3><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 14h8"/></svg></span> Data, Tools &amp; Practices</h3>
+        <div class="chips"><span class="chip">AsyncStorage</span><span class="chip">SQLite</span><span class="chip">Git / GitHub</span><span class="chip">Jira</span><span class="chip">Agile / Scrum</span><span class="chip">CI/CD</span><span class="chip">Code Reviews</span><span class="chip">Crash Analysis</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">Selected Work</div>
+      <h2>EMRI — 7 Mobile Applications</h2>
+      <p>Contributed to the full suite of emergency &amp; workforce mobile apps for the Emergency Medical Research Institute — real-time communication, GPS tracking, attendance, task workflows and field operations.</p>
+    </div>
+
+    <div class="proj reveal">
+      <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l2-5 3 10 2-7h5"/></svg></div>
+      <div><h3>Care App</h3><div class="role">Emergency operations</div>
+        <p>Emergency case assignment, hospital shift management, task workflows and live GPS tracking for ambulance drivers, pilots and EMTs.</p>
+        <div class="chips"><span class="chip">GPS Tracking</span><span class="chip">FCM</span><span class="chip">Task Workflows</span></div></div>
+      <span class="badge">In Production</span>
+    </div>
+
+    <div class="proj reveal">
+      <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg></div>
+      <div><h3>Employee App</h3><div class="role">Workforce &amp; attendance</div>
+        <p>Attendance and leave management with facial authentication for pilots and EMTs.</p>
+        <div class="chips"><span class="chip">Facial Authentication</span><span class="chip">Attendance</span><span class="chip">Leave Management</span></div></div>
+      <span class="badge">In Production</span>
+    </div>
+
+    <div class="proj reveal">
+      <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></div>
+      <div><h3>Yojana App</h3><div class="role">Operational workflows</div>
+        <p>Attendance, leave, task approvals, subordinate monitoring, expense, inspection and operational workflow features.</p>
+        <div class="chips"><span class="chip">Approvals</span><span class="chip">Monitoring</span><span class="chip">Expenses</span><span class="chip">Inspections</span></div></div>
+      <span class="badge">In Production</span>
+    </div>
+
+    <div class="proj reveal">
+      <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.3-7-9.5A4.5 4.5 0 0112 7a4.5 4.5 0 017 3.5C19 15.7 12 20 12 20z"/></svg></div>
+      <div><h3>Enari App</h3><div class="role">Women's helpline</div>
+        <p>Incident registration, complaint management, follow-ups and real-time case status tracking for women's safety support.</p>
+        <div class="chips"><span class="chip">FCM</span><span class="chip">Realtime Status</span><span class="chip">Case Management</span></div></div>
+      <span class="badge">In Production</span>
+    </div>
+
+    <div class="proj reveal">
+      <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1010 10M12 2v10h10M12 22v-4"/></svg></div>
+      <div><h3>Citizen App</h3><div class="role">Emergency services · 108</div>
+        <p>Emergency assistance requests, live ambulance tracking and emergency status monitoring for citizens.</p>
+        <div class="chips"><span class="chip">GPS Tracking</span><span class="chip">Live Status</span><span class="chip">Emergency Requests</span></div></div>
+      <span class="badge">In Production</span>
+    </div>
+
+    <div class="proj reveal">
+      <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4v6c0 5-3.5 8-8 8s-8-3-8-8V7z"/></svg></div>
+      <div><h3>Kairos App</h3><div class="role">Security workforce</div>
+        <p>Task assignment, attendance tracking and leave management for security personnel.</p>
+        <div class="chips"><span class="chip">Task Assignment</span><span class="chip">Attendance</span><span class="chip">Leave Management</span></div></div>
+      <span class="badge">In Production</span>
+    </div>
+
+    <div class="proj reveal">
+      <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12c0-2 1.5-3 3-3M12 6c3 0 6 2 6 5 0 2-1 3-1 3M9 20c0-2 1.5-4 3-4M15 20c0-2-1.5-4-3-4"/></svg></div>
+      <div><h3>1962 Animal Emergency Response App</h3><div class="role">Veterinary field operations</div>
+        <p>Animal healthcare and emergency request workflows for field veterinary teams — built to work in the field with offline data handling.</p>
+        <div class="chips"><span class="chip">Offline Data</span><span class="chip">Field Operations</span><span class="chip">Emergency Requests</span></div></div>
+      <span class="badge">In Production</span>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">Background</div>
+      <h2>Experience &amp; Education</h2>
+    </div>
+    <div class="timeline">
+      <div class="t-item reveal">
+        <h3>Software Developer — React Native &amp; Cross-Platform</h3>
+        <div class="when">Achala IT Solutions Pvt. Ltd. · Hyderabad · Apr 2024 – Present</div>
+        <ul>
+          <li>Design, develop and maintain cross-platform apps with React Native, JavaScript &amp; TypeScript</li>
+          <li>Build reusable UI components and navigation flows with React Navigation &amp; Context API</li>
+          <li>Manage state with Redux &amp; custom hooks; integrate REST APIs end-to-end</li>
+          <li>Integrate Firebase Auth, FCM &amp; Realtime Database for auth, push and live sync</li>
+          <li>Implement offline data handling and performance optimizations</li>
+          <li>Collaborate with backend, QA &amp; product teams; support Google Play releases</li>
+        </ul>
+      </div>
+      <div class="t-item reveal">
+        <h3>Android Developer Intern</h3>
+        <div class="when">Achala IT Solutions Pvt. Ltd. · Hyderabad · Feb 2024 – Apr 2024</div>
+        <ul>
+          <li>Debugging, testing, REST API integration and performance improvements on mobile apps</li>
+          <li>Code reviews and sprint delivery alongside senior developers</li>
+        </ul>
+      </div>
+      <div class="t-item reveal">
+        <h3>B.Tech — Computer Science</h3>
+        <div class="when">AP IIIT R.K. Valley · 2020 – 2024 · 89%</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-card reveal">
+      <div class="inner">
+        <div class="kicker" style="justify-content:center">Contact</div>
+        <h2>Let's build your next app</h2>
+        <p>Open for freelance projects and long-term contracts — MVP builds, feature delivery, or production support. Usually responds within 24 hours.</p>
+        <div class="contact-links">
+          <a class="btn primary" href="mailto:saikrishnap589@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v12H5.2L4 17.2V4z"/></svg> saikrishnap589@gmail.com</a>
+          <a class="btn ghost" href="https://www.linkedin.com/in/saikrishna-153418305" target="_blank" rel="noopener">in · LinkedIn</a>
+          <a class="btn ghost" href="tel:+919515971280">📞 +91 95159 71280</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© 2025 Sai Krishna Pathigani · React Native &amp; Cross-Platform Mobile Developer · Hyderabad, India</div>
+</footer>
+
+<script>
+  // mobile nav
+  const burger = document.getElementById('burger');
+  const links = document.getElementById('navLinks');
+  burger.addEventListener('click', () => links.classList.toggle('open'));
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+
+  // typing effect
+  const phrases = [
+    "React Native & Cross-Platform Mobile Developer",
+    "TypeScript · Redux · Firebase · GPS · Offline-First",
+    "Available for freelance & contract projects",
+  ];
+  const el = document.getElementById('typing');
+  let pi = 0, ci = 0, deleting = false;
+  (function type(){
+    const p = phrases[pi];
+    el.textContent = p.slice(0, ci);
+    if(!deleting && ci < p.length){ ci++; setTimeout(type, 55); }
+    else if(deleting && ci > 0){ ci--; setTimeout(type, 28); }
+    else {
+      if(!deleting){ deleting = true; setTimeout(type, 1800); }
+      else { deleting = false; pi = (pi+1) % phrases.length; setTimeout(type, 350); }
+    }
+  })();
+
+  // duplicate marquee for seamless loop
+  const track = document.getElementById('mtrack');
+  track.innerHTML += track.innerHTML;
+
+  // scroll reveal
+  const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(n => io.observe(n));
+
+  // counters
+  const cio = new IntersectionObserver(es => es.forEach(e => {
+    if(!e.isIntersecting) return;
+    const n = e.target, target = parseFloat(n.dataset.count), suffix = n.dataset.suffix || '';
+    const dur = 1300, t0 = performance.now();
+    (function tick(t){
+      const k = Math.min((t - t0) / dur, 1), ease = 1 - Math.pow(1 - k, 3), v = target * ease;
+      n.textContent = (Number.isInteger(target) ? Math.round(v) : v.toFixed(1)) + suffix;
+      if(k < 1) requestAnimationFrame(tick);
+    })(t0);
+    cio.unobserve(n);
+  }), {threshold:.5});
+  document.querySelectorAll('.num').forEach(n => cio.observe(n));
+</script>
+</body>
+</html>
